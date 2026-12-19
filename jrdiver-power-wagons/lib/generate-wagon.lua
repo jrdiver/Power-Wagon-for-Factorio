@@ -17,8 +17,9 @@ function genCargoWagons(inputs)
     --Recipe
     recipe.name = item.name
     recipe.icon = item.icon
-    recipe.result = item.name
-    recipe.icon_size = 64
+    recipe.results = {
+        {type = "item", name = item.name, amount = 1}
+    }
     if inputs.new then
         recipe.enabled = false
     end

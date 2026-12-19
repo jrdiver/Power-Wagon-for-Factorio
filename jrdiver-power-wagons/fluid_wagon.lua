@@ -17,12 +17,12 @@ genCargoWagons {
     order = "a",
     health = maxHealth,
     ingredients = {
-        {"power-armor", 1},
-        {"fluid-wagon", 1},
-        {"processing-unit", 5},
-        {"copper-cable", 40},
-        {"steel-plate", 40}
-    },
+      {type = "item", name = "power-armor", amount = 1},
+      {type = "item", name = "fluid-wagon", amount = 1},
+      {type = "item", name = "processing-unit", amount = 5},
+      {type = "item", name = "copper-cable", amount = 40},
+      {type = "item", name = "steel-plate", amount = 40}
+  },
     tech = {
       number = 1,
       count = sciencePackCount * 1,
@@ -53,10 +53,10 @@ genCargoWagons {
   order = "b",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-01", 1},
-    {"processing-unit", 50},
-    {"copper-cable", 40},
-    {"steel-plate", 40}
+    {type = "item", name = "jrdiver-power-wagon-fluid-01", amount = 1},
+    {type = "item", name = "processing-unit", amount = 50},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "steel-plate", amount = 40}
 },
   tech = {
       number = 2,
@@ -90,10 +90,10 @@ genCargoWagons {
   order = "c",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-02", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"steel-plate", 40},
+    {type = "item", name = "jrdiver-power-wagon-fluid-02", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "steel-plate", amount = 40},
   },
   tech = {
       number = 3,
@@ -128,10 +128,10 @@ genCargoWagons {
   order = "d",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-03", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"steel-plate", 40},
+    {type = "item", name = "jrdiver-power-wagon-fluid-03", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "steel-plate", amount = 40},
   },
   tech = {
       number = 4,
@@ -166,10 +166,10 @@ genCargoWagons {
   order = "e",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-04", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"steel-plate", 40}
+    {type = "item", name = "jrdiver-power-wagon-fluid-04", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "steel-plate", amount = 40}
   },
   tech = {
       number = 5,
@@ -204,11 +204,11 @@ genCargoWagons {
   order = "f",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-05", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"low-density-structure", 5},
-    {"steel-plate", 20}
+    {type = "item", name = "jrdiver-power-wagon-fluid-05", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "low-density-structure", amount = 5},
+    {type = "item", name = "steel-plate", amount = 20}
   },
   tech = {
       number = 6,
@@ -243,11 +243,11 @@ genCargoWagons {
   order = "g",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-06", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"low-density-structure", 5},
-    {"steel-plate", 20}
+    {type = "item", name = "jrdiver-power-wagon-fluid-06", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "low-density-structure", amount = 5},
+    {type = "item", name = "steel-plate", amount = 20}
   },
   tech = {
       number = 7,
@@ -282,11 +282,11 @@ genCargoWagons {
   order = "h",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-07", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"low-density-structure", 5},
-    {"steel-plate", 20}
+    {type = "item", name = "jrdiver-power-wagon-fluid-07", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "low-density-structure", amount = 5},
+    {type = "item", name = "steel-plate", amount = 20}
   },
   tech = {
       number = 8,
@@ -322,11 +322,11 @@ genCargoWagons {
   order = "i",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-08", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"low-density-structure", 5},
-    {"steel-plate", 20}
+    {type = "item", name = "jrdiver-power-wagon-fluid-08", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "low-density-structure", amount = 5},
+    {type = "item", name = "steel-plate", amount = 20}
   },
   tech = {
       number = 9,
@@ -362,11 +362,11 @@ genCargoWagons {
   order = "j",
   health = maxHealth,
   ingredients = {
-    {"jrdiver-power-wagon-fluid-09", 1},
-    {"processing-unit", 5},
-    {"copper-cable", 40},
-    {"low-density-structure", 5},
-    {"steel-plate", 20}
+    {type = "item", name = "jrdiver-power-wagon-fluid-09", amount = 1},
+    {type = "item", name = "processing-unit", amount = 5},
+    {type = "item", name = "copper-cable", amount = 40},
+    {type = "item", name = "low-density-structure", amount = 5},
+    {type = "item", name = "steel-plate", amount = 20}
   },
   tech = {
       number = 10,
