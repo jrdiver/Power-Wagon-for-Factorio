@@ -9,14 +9,12 @@ function genCargoWagons(inputs)
     if inputs.new then
         item.name = inputs.wagonName .. "-" .. inputs.number
     end
-    item.icon = item.icon
     item.subgroup = inputs.subgroup
     item.order = inputs.order
     item.place_result = item.name
 
     --Recipe
     recipe.name = item.name
-    recipe.icon = item.icon
     recipe.results = {
         {type = "item", name = item.name, amount = 1}
     }
@@ -28,15 +26,14 @@ function genCargoWagons(inputs)
     --Entity
     entity.name = item.name
     -- entity.next_upgrade = inputs.nextUpdate or nil
-    entity.icon = item.icon
     entity.minable.result = item.name
     if inputs.wagonType == "cargo-wagon" then
         entity.inventory_size = (entity.inventory_size or 40) + 20
+        entity.quality_affects_inventory_size = true
     end    
     if inputs.wagonType == "fluid-wagon" then
         entity.capacity = inputs.cargo or 25000
     end
-    entity.quality_affects_inventory_size = true
     entity.fast_replaceable_group = inputs.wagonType
     entity.equipment_grid = inputs.grid
     entity.max_health = inputs.health or 1000
@@ -49,11 +46,28 @@ function genCargoWagons(inputs)
             type = "unlock-recipe",
             recipe = item.name
         })
+        if inputs.tech and inputs.tech.prerequisites then
+            existingTech.prerequisites = existingTech.prerequisites or {}
+            for _, prereq in ipairs(inputs.tech.prerequisites) do
+                local found = false
+                for _, existingPrereq in ipairs(existingTech.prerequisites) do
+                    if existingPrereq == prereq then
+                        found = true
+                        break
+                    end
+                end
+                if not found then
+                    table.insert(existingTech.prerequisites, prereq)
+                end
+            end
+        end
     else
         if inputs.tech then
             tech.name = "jrdiver-power-wagon-" .. inputs.tech.number
             tech.icon = item.icon
-            tech.icon_size = 64
+            tech.icons = item.icons
+            tech.icon_size = item.icon_size or 64
+            tech.icon_mipmaps = item.icon_mipmaps
             tech.unit.count = inputs.tech.count
             tech.unit.ingredients = inputs.tech.packs
             tech.prerequisites = inputs.tech.prerequisites

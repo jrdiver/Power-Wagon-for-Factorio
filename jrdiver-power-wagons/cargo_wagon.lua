@@ -51,7 +51,7 @@ genCargoWagons {
   health = maxHealth,
   ingredients = {
     {type = "item", name = "jrdiver-power-wagon-01", amount = 1},
-    {type = "item", name = "processing-unit", amount = 50},
+    {type = "item", name = "processing-unit", amount = 5},
     {type = "item", name = "copper-cable", amount = 40},
     {type = "item", name = "steel-plate", amount = 40}
 },
