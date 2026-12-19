@@ -36,6 +36,7 @@ function genCargoWagons(inputs)
     if inputs.wagonType == "fluid-wagon" then
         entity.capacity = inputs.cargo or 25000
     end
+    entity.quality_affects_inventory_size = true
     entity.fast_replaceable_group = inputs.wagonType
     entity.equipment_grid = inputs.grid
     entity.max_health = inputs.health or 1000
