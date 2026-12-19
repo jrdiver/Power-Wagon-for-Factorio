@@ -1,3 +1,4 @@
 require("prototypes.item-groups-trains")
 
-require("item")
+require("cargo_wagon")
+require("fluid_wagon")

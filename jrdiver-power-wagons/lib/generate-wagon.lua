@@ -1,0 +1,72 @@
+function genCargoWagons(inputs)
+    -- Copy Cargo Wagons
+    local item = table.deepcopy(data.raw["item-with-entity-data"][inputs.inputWagon])
+    local recipe = table.deepcopy(data.raw.recipe[inputs.inputWagon])
+    local entity = table.deepcopy(data.raw[inputs.wagonType][inputs.inputWagon])
+    local tech = table.deepcopy(data.raw.technology["railway"])
+
+    --Item
+    if inputs.new then
+        item.name = inputs.wagonName .. "-" .. inputs.number
+    end
+    item.icon = item.icon
+    item.subgroup = inputs.subgroup
+    item.order = inputs.order
+    item.place_result = item.name
+
+    --Recipe
+    recipe.name = item.name
+    recipe.icon = item.icon
+    recipe.result = item.name
+    recipe.icon_size = 64
+    if inputs.new then
+        recipe.enabled = false
+    end
+    recipe.ingredients = inputs.ingredients
+
+    --Entity
+    entity.name = item.name
+    -- entity.next_upgrade = inputs.nextUpdate or nil
+    entity.icon = item.icon
+    entity.minable.result = item.name
+    if inputs.wagonType == "cargo-wagon" then
+        entity.inventory_size = (entity.inventory_size or 40) + 20
+    end    
+    if inputs.wagonType == "fluid-wagon" then
+        entity.capacity = inputs.cargo or 25000
+    end
+    entity.fast_replaceable_group = inputs.wagonType
+    entity.equipment_grid = inputs.grid
+    entity.max_health = inputs.health or 1000
+
+    data:extend({entity, recipe, item})
+    local techName = "jrdiver-power-wagon-" .. inputs.tech.number
+    if technology_exists(techName) then
+        local existingTech = data.raw.technology[techName]
+        table.insert(existingTech.effects, {
+            type = "unlock-recipe",
+            recipe = item.name
+        })
+    else
+        if inputs.tech then
+            tech.name = "jrdiver-power-wagon-" .. inputs.tech.number
+            tech.icon = item.icon
+            tech.icon_size = 64
+            tech.unit.count = inputs.tech.count
+            tech.unit.ingredients = inputs.tech.packs
+            tech.prerequisites = inputs.tech.prerequisites
+            tech.effects = {
+                {
+                    type = "unlock-recipe",
+                    recipe = item.name
+                }
+            }
+            data:extend({tech})
+        end
+    end
+end
+
+-- Function to check if technology exists
+function technology_exists(name)
+    return data.raw.technology[name] ~= nil
+  end
